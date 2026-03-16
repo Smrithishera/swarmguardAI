@@ -1,6 +1,9 @@
 # 🛡️ SwarmGuard AI
 ### *Decentralized Security Intelligence Powered by Gemini 1.5 & Google Cloud*
 
+<img width="1193" height="426" alt="image" src="https://github.com/user-attachments/assets/1d11082c-6805-4f3e-b7ce-d2cfa3d91da1" />
+
+
 **Live Demo:** [https://swarmguardai-24674558371.asia-south1.run.app](https://swarmguardai-24674558371.asia-south1.run.app)
 
 ---
