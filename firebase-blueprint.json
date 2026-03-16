@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "TelemetryLog": {
+      "title": "Telemetry Log",
+      "description": "A log entry for swarm telemetry",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "description": "ISO timestamp" },
+        "robotId": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "warning", "error", "success"] }
+      },
+      "required": ["timestamp", "robotId", "message", "type"]
+    },
+    "SystemState": {
+      "title": "System State",
+      "description": "Global state of the swarm system",
+      "type": "object",
+      "properties": {
+        "activeAlert": { "type": "string" },
+        "isDeadlocked": { "type": "boolean" },
+        "lastUpdated": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/logs": {
+      "schema": "TelemetryLog",
+      "description": "Collection of telemetry logs"
+    },
+    "/system/state": {
+      "schema": "SystemState",
+      "description": "Singleton document for system state"
+    }
+  }
+}

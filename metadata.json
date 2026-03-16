@@ -1,0 +1,5 @@
+{
+  "name": "SwarmGuard AI",
+  "description": "Multimodal AI Mediator for Secure & Autonomous Logistics Swarms, featuring deadlock resolution and vision-based obstacle detection.",
+  "requestFramePermissions": ["microphone"]
+}

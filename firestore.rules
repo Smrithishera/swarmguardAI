@@ -1,0 +1,57 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: logs
+// Fields:
+//   - timestamp: string (required)
+//   - robotId: string (required)
+//   - message: string (required)
+//   - type: string (required, enum: info, warning, error, success)
+//
+// Document: system/state
+// Fields:
+//   - activeAlert: string
+//   - isDeadlocked: boolean
+//   - lastUpdated: string
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "fernandosmrithi@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidLog(data) {
+      return data.keys().hasAll(['timestamp', 'robotId', 'message', 'type']) &&
+             data.timestamp is string &&
+             data.robotId is string &&
+             data.message is string &&
+             data.type in ['info', 'warning', 'error', 'success'] &&
+             data.message.size() < 1000;
+    }
+
+    function isValidState(data) {
+      return data.lastUpdated is string;
+    }
+
+    match /logs/{logId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidLog(request.resource.data);
+    }
+
+    match /system/state {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isValidState(request.resource.data);
+    }
+  }
+}
